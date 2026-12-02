@@ -105,9 +105,17 @@ const TO: Record<RevealKind, Record<string, number | string>> = {
 };
 export function Reveal({ children, kind = "up", delay = 0, className = "", style, as = "div" }: { children: ReactNode; kind?: RevealKind; delay?: number; className?: string; style?: CSSProperties; as?: "div" | "li" | "section" | "span" }) {
   const C = motion[as] as typeof motion.div;
+  if (kind === "clip") {
+    // A fully clipped element has no visible area, so the in-view check runs on an unclipped wrapper.
+    return (
+      <C className={className} style={style} initial="hide" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
+        <motion.div variants={{ hide: FROM.clip, show: { ...TO.clip, transition: { duration: 1, delay, ease: [0.22, 1, 0.36, 1] } } }}>{children}</motion.div>
+      </C>
+    );
+  }
   return (
     <C className={className} style={style} initial={FROM[kind]} whileInView={TO[kind]} viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: kind === "clip" ? 1 : 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>
+      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </C>
   );

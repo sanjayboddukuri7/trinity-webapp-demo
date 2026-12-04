@@ -39,6 +39,15 @@ export function useRoute(): string[] {
   return route;
 }
 
+/** A visit to the bare address opens one of the models at random; the intro page lives at #/all. */
+export function landOnModel(slugs: string[]) {
+  if (typeof window === "undefined" || !slugs.length) return;
+  const h = window.location.hash.replace(/^#\/?/, "");
+  if (h) return;
+  const pick = slugs[Math.floor(Math.random() * slugs.length)];
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/${pick}`);
+}
+
 /* ---------- smooth scrolling ---------- */
 let lenisRef: Lenis | null = null;
 export const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -186,7 +195,7 @@ export function PrototypeBar({ proto, modelLabel, index, total, prevHref, nextHr
   return (
     <div role="note" className="relative z-50 bg-gradient-to-r from-[#b8741a] via-[#e8a33d] to-[#f6d28a] text-[#1b1407] text-[12.5px]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-        <a href="#/" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-2">
+        <a href="#/all" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-2">
           <LayoutGrid className="w-3.5 h-3.5" /> All {p.name.toLowerCase()} models
         </a>
         <span className="flex items-center gap-2">

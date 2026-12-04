@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BarChart3, Bell, CheckCircle2, FileText, LayoutDashboard, Plus, Receipt, Search, Smartphone, Trash2, Users, Wallet } from "lucide-react";
 import { inr, lakh } from "../models";
-import { AppWindow, BarChart, Features, Flow, LineChart, Modal, Shell, Stat, TiltHero, useStored, useToast } from "../site";
+import { AppWindow, BarChart, Features, Flow, LineChart, Modal, Shell, Stat, TiltHero, useStored, useToast, Voices } from "../site";
 
 type Inv = { no: string; cust: string; date: string; due: string; amount: number; status: "Paid" | "Due" | "Overdue" };
 const CUSTOMERS = ["Sri Sai Traders", "Lakshmi Agencies", "Green Leaf Foods", "Royal Hardware", "Metro Pharma", "Vijaya Textiles"];
@@ -37,6 +37,7 @@ export default function Billing() {
         { t: "Works on the phone", d: "Owners check sales and approve from the phone, staff bill from the desk.", i: Smartphone },
       ]} />
       <Flow steps={[["We map your process", "Your invoice format, tax rules, approvals and reports."], ["We build & import", "Your customers, items and old invoices are moved in."], ["Team goes live", "Logins for each staff member with the right permissions."], ["It grows with you", "Inventory, purchase or payroll added when you need them."]]} />
+      <Voices eyebrow="Clients say" title="We stopped chasing payments." items={[{"text": "Overdue payments dropped by half in the first quarter. The WhatsApp reminders do the chasing.", "name": "Srinivasa Distributors", "role": "Owner · sample review"}, {"text": "Our accountant gets clean GST reports every month instead of a shoebox of bills.", "name": "Meena Traders", "role": "Accounts · sample review"}, {"text": "Invoices take seconds now, even on my phone at a customer's shop.", "name": "Ramesh Agencies", "role": "Sales head · sample review"}]} />
     </Shell>
   );
 }

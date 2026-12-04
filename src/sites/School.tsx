@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Bell, BookOpen, Bus, CalendarDays, CheckCircle2, GraduationCap, Home, IndianRupee, Megaphone, MessageSquare, School as SchoolIcon, Smartphone, Table } from "lucide-react";
 import { inr } from "../models";
-import { AppWindow, BarChart, Features, Flow, Modal, Shell, Stat, TiltHero, useStored, useToast } from "../site";
+import { AppWindow, BarChart, Features, Flow, Modal, Shell, Stat, TiltHero, useStored, useToast, Voices } from "../site";
 
 const KIDS = [
   { id: "aarav", n: "Aarav", cls: "Class 7 B", roll: 14, marks: { "Unit test 2": [78, 92, 85, 71, 88, 95], "Half-yearly": [82, 88, 90, 76, 84, 91] } },
@@ -46,6 +46,7 @@ export default function School() {
         { t: "Parent app", d: "Android and iPhone app with the school's own name and logo.", i: Smartphone },
       ]} />
       <Flow steps={[["Set up classes", "Classes, sections, subjects, staff and fee plans."], ["Import students", "From your Excel sheets, in one go."], ["Teachers go live", "A short training and they're marking attendance."], ["Parents join", "They log in with their phone number. No passwords."]]} />
+      <Voices eyebrow="Schools and parents say" title="Parents finally know what's happening." items={[{"text": "Fee collection is on time now. Parents pay on the app the day the reminder goes out.", "name": "Little Flower High School", "role": "Principal · sample review"}, {"text": "I see my daughter's attendance and homework every day without calling the class teacher.", "name": "Parent of Class 6", "role": "Parent · sample review"}, {"text": "Attendance used to take ten minutes a class. Now it takes thirty seconds.", "name": "Maths teacher", "role": "Teacher · sample review"}]} />
     </Shell>
   );
 }

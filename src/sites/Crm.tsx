@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, BarChart3, Bot, CalendarClock, CheckSquare, Columns3, Filter, MessageCircle, Phone, Plus, Smartphone, Table2, Users, Zap } from "lucide-react";
 import { inr, lakh } from "../models";
-import { AppWindow, Features, Flow, Modal, Shell, TiltHero, useStored, useToast } from "../site";
+import { AppWindow, Features, Flow, Modal, Shell, TiltHero, useStored, useToast, Voices } from "../site";
 
 const STAGES = ["New", "Contacted", "Site visit", "Negotiation", "Won"] as const;
 type Stage = (typeof STAGES)[number];
@@ -35,6 +35,7 @@ export default function Crm() {
         { t: "Sales app for the field", d: "Reps update deals from site visits on their phones.", i: Smartphone },
       ]} />
       <Flow steps={[["Map your stages", "We sit with your sales head and mirror how you really sell."], ["Connect lead sources", "Forms, ads and portals flow in from day one."], ["Train the team", "A one-hour session and a short video for new joiners."], ["Track and improve", "Weekly reports show where deals get stuck."]]} />
+      <Voices eyebrow="Clients say" title="Every lead, followed up." items={[{"text": "We closed 30% more site visits because no enquiry slips through WhatsApp any more.", "name": "Skyline Homes", "role": "Sales director · sample review"}, {"text": "I see every deal and every follow-up on one screen. Monday meetings take ten minutes.", "name": "Vertex Realty", "role": "Founder · sample review"}, {"text": "New joiners learn it in an hour. That alone was worth it.", "name": "Greenleaf Interiors", "role": "Operations · sample review"}]} />
     </Shell>
   );
 }

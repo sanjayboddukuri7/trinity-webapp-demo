@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BarChart3, Camera, Clock, MapPin, Map as MapIcon, Navigation, Package, Route, Smartphone, UserCheck, Users } from "lucide-react";
-import { AppWindow, BarChart, Features, Flow, Shell, Stat, TiltHero, useStored, useToast } from "../site";
+import { AppWindow, BarChart, Features, Flow, Shell, Stat, TiltHero, useStored, useToast, Voices } from "../site";
 import { reducedMotion } from "../trinity/kit";
 
 const ROADS = [
@@ -43,6 +43,7 @@ export default function Fleet() {
         { t: "Customer updates", d: "Customers get an SMS with a tracking link when the order leaves.", i: Package },
       ]} />
       <Flow steps={[["Add vehicles & drivers", "Drivers install the app and sign in with their number."], ["Bring in orders", "From your website, WhatsApp, phone or Excel."], ["Dispatch", "Assign in two taps and watch the map."], ["Review", "Daily reports on deliveries, delays and fuel."]]} />
+      <Voices eyebrow="Clients say" title="No more calling drivers." items={[{"text": "Customers get a live link, so our phones stopped ringing with 'where is my order'.", "name": "AquaPure Water Supply", "role": "Operations head · sample review"}, {"text": "Photo proof at every drop ended our delivery disputes overnight.", "name": "FreshBasket", "role": "Owner · sample review"}, {"text": "Fuel and route reports cut our costs in the first two months.", "name": "Swift Logistics", "role": "Fleet manager · sample review"}]} />
     </Shell>
   );
 }
